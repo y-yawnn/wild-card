@@ -20,7 +20,7 @@ const collection=()=>({doc:id=>({set:x=>write(id,clone(x),true),update:x=>write(
   onSnapshot(cb,err){const read=()=>tx(['docs'],'readonly',(s,give)=>pairs(s('docs'),give)).then(L=>cb({metadata:{fromCache:false},docs:L.map(([id,v])=>({id,data:()=>v}))}));reread=()=>read().catch(()=>{});read().catch(err);if(tabs)tabs.onmessage=()=>reread()}});
 const ID=/^[\w-]{8,64}$/,url=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 const putPic=(id,b)=>tx(['pics','outpics','meta'],'readwrite',s=>{s('pics').put(b,id);const m=s('meta').get('link');m.onsuccess=()=>{if(m.result)s('outpics').put(1,id)}}).then(()=>wrote());
-const assets={async upload(blob){const id='pic-'+crypto.randomUUID();await putPic(id,blob);return{id}}};
+const assets={async upload(blob,o){const id=ID.test(o?.id||'')?o.id:'pic-'+crypto.randomUUID();await putPic(id,blob);return{id}}};
 const getPic=id=>ID.test(id)?tx(['pics'],'readonly',(s,give)=>{const g=s('pics').get(id);g.onsuccess=()=>give(g.result)}):Promise.resolve();
 const works=open().then(()=>true,()=>false);
 window.claude={use:async n=>n==='user'?{id:async()=>'me'}:!await works?null:n==='db'?{collection}:n==='assets'?assets:null};
@@ -28,6 +28,8 @@ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='Ma
 window.localApp={needsInstall:ios&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches,cloud:null,
   db:{tx,pairs,works,changed,getPic,ID,STORES,onwrite:f=>{wrote=f}},
   pic:async id=>{const b=await getPic(id);return b?url(b):null},
+  /* copies of TMDB posters that nothing uses any more go away, here and (through outpics) in the cloud */
+  tidyPics:()=>tx(['docs','pics','outpics','meta'],'readwrite',s=>{const K=s('pics').getAllKeys(),m=s('meta').get('link');pairs(s('docs'),A=>{const used=new Set(A.filter(([,v])=>!v.gone).map(([,v])=>v.asset));for(const k of K.result)if(String(k).startsWith('tmdb-')&&!used.has(k)){s('pics').delete(k);if(m.result)s('outpics').put(0,k)}})}).then(()=>wrote()).catch(()=>{}),
   async putPics(P){for(const[id,d]of Object.entries(P&&typeof P==='object'?P:{})){const m=ID.test(id)&&/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(d);if(!m)continue;await putPic(id,new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]}))}},
   /* hand a file to the person: "ok" done, "no" they closed it, "tap" the browser wants a fresh tap first */
   async give(f){if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return 'ok'}catch(e){return e?.name==='NotAllowedError'?'tap':'no'}}

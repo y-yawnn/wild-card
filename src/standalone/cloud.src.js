@@ -3,7 +3,7 @@
    In Firestore: users/<uid>/docs/<id> = {d: the item, u: when the server saved it}, users/<uid>/pics/<id> = {b: bytes, t: type}. */
 import{initializeApp}from'firebase/app';
 import{initializeAuth,indexedDBLocalPersistence,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,connectAuthEmulator}from'firebase/auth';
-import{getFirestore,doc,collection,query,where,orderBy,limit,startAfter,getDocs,getDoc,setDoc,writeBatch,serverTimestamp,Bytes,Timestamp,connectFirestoreEmulator}from'firebase/firestore/lite';
+import{getFirestore,doc,collection,query,where,orderBy,limit,startAfter,getDocs,getDoc,setDoc,deleteDoc,writeBatch,serverTimestamp,Bytes,Timestamp,connectFirestoreEmulator}from'firebase/firestore/lite';
 import cfg from'./cloud-config.json';
 const{tx,pairs,works,changed,getPic,ID,STORES,onwrite}=localApp.db;
 const app=initializeApp(cfg.firebase),auth=initializeAuth(app,{persistence:indexedDBLocalPersistence}),fs=getFirestore(app);
@@ -27,7 +27,7 @@ async function join(){let L=[],to=[0,0];for await(const D of newer(new Timestamp
 
 async function small(b){for(const[side,q]of[[1400,.8],[1100,.72],[800,.65]]){if(b.size<9e5)return b;const i=await createImageBitmap(b),k=Math.min(1,side/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',q))}return b}
 async function send(){
-  for(const id of await tx(['outpics'],'readonly',(s,g)=>{const r=s('outpics').getAllKeys();r.onsuccess=()=>g(r.result)})){const b=await getPic(id);if(b){const p=await small(b);await setDoc(at('pics',id),{b:Bytes.fromUint8Array(new Uint8Array(await p.arrayBuffer())),t:p.type||'image/jpeg'})}await tx(['outpics'],'readwrite',s=>s('outpics').delete(id))}
+  for(const id of await tx(['outpics'],'readonly',(s,g)=>{const r=s('outpics').getAllKeys();r.onsuccess=()=>g(r.result)})){const b=await getPic(id);if(b){const p=await small(b);await setDoc(at('pics',id),{b:Bytes.fromUint8Array(new Uint8Array(await p.arrayBuffer())),t:p.type||'image/jpeg'})}else if(String(id).startsWith('tmdb-'))await deleteDoc(at('pics',id));await tx(['outpics'],'readwrite',s=>s('outpics').delete(id))}
   for(;;){const O=(await tx(['out'],'readonly',(s,g)=>pairs(s('out'),g))).slice(0,100);if(!O.length)return;const w=writeBatch(fs);
     for(const[id,o]of O)w.set(at('docs',id),{d:tidy(o.p),u:serverTimestamp()},{merge:true});await w.commit();
     /* a change made while this was on its way stays in line */
