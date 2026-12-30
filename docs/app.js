@@ -1216,8 +1216,8 @@ function yearSetup(){const Y=setYear(),s=setDoc(),jan=today<Y+'-01-01'?Y+'-01':t
 const GP={A:4,'B+':3.5,B:3,'C+':2.5,C:2,'D+':1.5,D:1,F:0},GRADES=Object.keys(GP),CUTS=[80,75,70,65,60,55,50],UCOL=['#0a77cb','#c0397c','#208461','#7d5fd6','#b75b00','#0b7f88','#b3392f','#4a5bd0'],UNAME=['Blue','Pink','Green','Purple','Orange','Teal','Red','Indigo'];
 let utermSel='',gradeOpen='',appAll=false;
 const uni=()=>get('s-uni')||{},okCuts=c=>Array.isArray(c)&&c.length===7&&c.every((x,i)=>+x>0&&+x<=100&&(!i||+x<+c[i-1]))?c.map(Number):null,arr=x=>Array.isArray(x)?x.filter(isObj):[],r2=n=>Math.round(n*100)/100,plain2=n=>mk(String(Math.round(n*10)/10));
-/* grade averages are cut to two decimals, not rounded up */
-const gpaText=n=>mk((Math.floor(n*100+1e-6)/100).toFixed(2));
+/* rounded to two decimals, the way the registrar prints them (70.5 / 21 = 3.36) */
+const gpaText=n=>mk((Math.round(n*100+1e-6)/100).toFixed(2));
 const terms=()=>group('u-trm-').filter(t=>t.name).map(t=>({...t,start:isDay(t.start||'')?t.start:'',end:isDay(t.end||'')?t.end:'',off:isDay(t.offA||'')&&isDay(t.offB||'')?[t.offA,t.offB]:null})).sort((a,b)=>(b.start||'').localeCompare(a.start||'')||(b.at||0)-(a.at||0));
 const termNow=()=>{const T=terms();return T.find(t=>t.id===utermSel)||T.find(t=>t.start&&t.end&&t.start<=today&&t.end>=today)||[...T].reverse().find(t=>t.start>today)||T[0]||null};
 const courses=tid=>{const T=new Set(terms().map(t=>t.id)),u=okCuts(uni().cuts)||CUTS;return group('u-crs-').filter(c=>(c.name||c.code)&&T.has(c.term)&&(!tid||c.term===tid)).map(c=>({...c,cr:Math.min(30,Math.max(0,+c.cr||0)),color:UCOL.includes(hue(c.color))?hue(c.color):UCOL[0],slots:arr(c.slots).filter(s=>s.d>=0&&s.d<7&&isTime(s.from)&&isTime(s.to)&&s.to>s.from),exams:arr(c.exams).filter(x=>x.n&&isDay(x.day||'')),parts:arr(c.parts).filter(p=>p.n&&+p.w>0),own:!!okCuts(c.cuts),cuts:okCuts(c.cuts)||u,grade:GRADES.includes(c.grade)||['S','U','W'].includes(c.grade)?c.grade:'',link:/^https?:\/\/[^\s]+$/i.test(c.link||'')?c.link:''})).sort((a,b)=>(a.at||0)-(b.at||0))};
