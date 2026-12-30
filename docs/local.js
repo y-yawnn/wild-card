@@ -41,5 +41,5 @@ if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let had=!!sw.co
   const swap=()=>{if(fresh&&(document.hidden||!busy())){fresh=false;location.reload()}};
   sw.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}had=true});
   const look=()=>{if(Date.now()-asked<6e4)return;asked=Date.now();sw.register('sw.js').then(r=>r.update()).catch(()=>{})};
-  addEventListener('load',look);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look();swap()});document.addEventListener('focusout',()=>setTimeout(swap,800))}
+  addEventListener('load',look);/* a window left open on a computer is never hidden, so also look when it is used again, and now and then */addEventListener('focus',look);setInterval(look,9e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look();swap()});document.addEventListener('focusout',()=>setTimeout(swap,800))}
 }
