@@ -33,5 +33,11 @@ window.localApp={needsInstall:ios&&!navigator.standalone&&!matchMedia('(display-
   async give(f){if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return 'ok'}catch(e){return e?.name==='NotAllowedError'?'tap':'no'}}
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return 'ok'}};
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));
+/* a new version takes over by itself, but never while something is being written */
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let had=!!sw.controller,fresh=false,asked=0;
+  const busy=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('input:not([type=checkbox],[type=radio],[type=date]),textarea')].some(e=>e===document.activeElement||(e.id==='t-name'||e.id.startsWith('n-'))&&e.value);
+  const swap=()=>{if(fresh&&(document.hidden||!busy())){fresh=false;location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}had=true});
+  const look=()=>{if(Date.now()-asked<6e4)return;asked=Date.now();sw.register('sw.js').then(r=>r.update()).catch(()=>{})};
+  addEventListener('load',look);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look();swap()});document.addEventListener('focusout',()=>setTimeout(swap,800))}
 }
