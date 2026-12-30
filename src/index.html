@@ -61,12 +61,11 @@
       <textarea id="n-body" maxlength="20000" rows="3" placeholder="Write anything" aria-label="Note"></textarea>
       <div class="row">
         <button type="button" class="btn slate" id="n-list" aria-pressed="false">Make a checklist</button>
-        <input id="n-proj" list="projects" maxlength="40" placeholder="Project" aria-label="Project">
-        <input id="n-labels" maxlength="120" placeholder="Labels, with commas" aria-label="Labels">
+        <span class="combo"><select id="n-proj-s" data-combo="n-proj" aria-label="Project" hidden></select><input id="n-proj" maxlength="40" autocomplete="off" placeholder="Project" aria-label="Project"></span>
+        <span class="combo"><span class="chips" id="n-labels-c"></span><select id="n-labels-s" data-combo="n-labels" data-multi="1" aria-label="Labels" hidden></select><input id="n-labels" maxlength="120" autocomplete="off" placeholder="Labels, with commas" aria-label="Labels"></span>
         <span class="dots" id="n-colors"></span>
         <button class="btn red">Save note</button>
       </div>
-      <datalist id="projects"></datalist>
     </form>
     <div class="row filters"><div id="notefilter"></div><input id="n-search" type="search" placeholder="Search notes" aria-label="Search notes"></div>
     <div id="notelist"></div>
