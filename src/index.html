@@ -29,7 +29,7 @@
         <div id="taskhead"></div>
         <form id="addtask">
           <input id="t-name" maxlength="200" autocomplete="off" placeholder="Add a task" aria-label="New task">
-          <input id="t-due" type="date" aria-label="Due date">
+          <label class="dl"><span>Due date</span><input id="t-due" type="date"></label>
           <select id="t-pri" aria-label="Priority"><option value="1">High</option><option value="2" selected>Medium</option><option value="3">Low</option></select>
           <select id="t-rep" aria-label="Repeat"><option value="">Once</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select>
           <button class="btn blue">Add</button>
