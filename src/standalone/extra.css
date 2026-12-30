@@ -1,0 +1,5 @@
+
+/* the version without Claude */
+#chatbtn,#chat{display:none!important}
+#backhint p{margin:0}#backhint h2+p{margin-top:8px}
+@media(max-width:859px){.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}

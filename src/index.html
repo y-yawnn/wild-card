@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wild Card</title>
+<meta name="claude:search" content="Wild Card, a private planner that looks like a neon poker roguelike: swirling paint background, pixel lettering and playing cards. Home answers what to do today with decisions, a weekly top three, tasks, schedule and monthly goals. It also has a Google Calendar week and month view, a look back at any single day, a search across every page, phone reminders through Google Calendar, monthly goals by category, a notes board, a vision board, a log of series watched with an episode counter, star ratings, dates and reviews, an anime shelf with an episode counter, daily logs and reviews of games and webtoon, a daily mood calendar with notes, a cycle calendar, health notes with water, medicine and measurements, an exercise log, meals with a shopping list, three good things a day, a university timetable with absences, exams and coursework, a study plan for exams, a grade calculator, internship applications, a focus timer, countdowns to big days, a wishlist tied to savings jars, a collection of pixel joker cards that unlock with use, a step by step setup for the new year, a library of books with pages, quotes and return dates, a money page with spending, budgets, bills and savings jars, day-by-day challenges with streaks, analytics, astrology with a daily card, Moon phases and Thai lucky colours, a sleep and nap log with a chart, and settings with English and Thai. Also a to-do list, life planner and daily dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
+<link rel="stylesheet" href="thai-font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="paint" aria-hidden="true"></canvas>
+<aside id="side">
+  <div class="logo"><b>Wild</b><b>Card</b></div>
+  <nav id="menu" aria-label="Pages"></nav>
+</aside>
+<main>
+  <header id="head"></header>
+
+  <section id="p-home" hidden>
+    <div class="panel start" id="homestart" hidden></div>
+    <div id="needs"></div>
+    <div class="panel" id="homepace" hidden></div>
+    <div class="grid">
+      <div class="panel" id="schedule"></div>
+      <div class="panel tasks">
+        <div id="taskhead"></div>
+        <form id="addtask">
+          <input id="t-name" maxlength="200" autocomplete="off" placeholder="Add a task" aria-label="New task">
+          <input id="t-due" type="date" aria-label="Due date">
+          <select id="t-pri" aria-label="Priority"><option value="1">High</option><option value="2" selected>Medium</option><option value="3">Low</option></select>
+          <select id="t-rep" aria-label="Repeat"><option value="">Once</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select>
+          <button class="btn blue">Add</button>
+        </form>
+        <ul id="tasks" class="plain"></ul>
+      </div>
+    </div>
+    <div class="panel" id="homestudy" hidden></div>
+    <div class="panel" id="homedue" hidden></div>
+    <div class="panel" id="quick"></div>
+    <div class="panel" id="homech" hidden></div>
+    <div class="panel" id="top3"></div>
+    <div class="panel" id="homegoals"></div>
+  </section>
+
+  <section id="p-calendar" hidden><div class="panel"><div id="calbar"></div><div id="calgrid"></div></div><div id="calday"></div></section>
+  <section id="p-day" hidden></section>
+  <section id="p-focus" hidden></section>
+  <section id="p-days" hidden></section>
+  <section id="p-wish" hidden></section>
+  <section id="p-jokers" hidden></section>
+  <section id="p-classes" hidden></section>
+  <section id="p-study" hidden></section>
+  <section id="p-grades" hidden></section>
+  <section id="p-intern" hidden></section>
+  <section id="p-goals" hidden></section>
+  <section id="p-notes" hidden>
+    <form class="panel" id="compose">
+      <input id="n-title" maxlength="120" autocomplete="off" placeholder="Title" aria-label="Note title">
+      <textarea id="n-body" maxlength="20000" rows="3" placeholder="Write anything" aria-label="Note"></textarea>
+      <div class="row">
+        <button type="button" class="btn slate" id="n-list" aria-pressed="false">Make a checklist</button>
+        <input id="n-proj" list="projects" maxlength="40" placeholder="Project" aria-label="Project">
+        <input id="n-labels" maxlength="120" placeholder="Labels, with commas" aria-label="Labels">
+        <span class="dots" id="n-colors"></span>
+        <button class="btn red">Save note</button>
+      </div>
+      <datalist id="projects"></datalist>
+    </form>
+    <div class="row filters"><div id="notefilter"></div><input id="n-search" type="search" placeholder="Search notes" aria-label="Search notes"></div>
+    <div id="notelist"></div>
+  </section>
+  <section id="p-vision" hidden></section>
+  <section id="p-year" hidden></section>
+  <section id="p-sleep" hidden></section>
+  <section id="p-series" hidden></section>
+  <section id="p-games" hidden></section>
+  <section id="p-webtoon" hidden></section>
+  <section id="p-anime" hidden></section>
+  <section id="p-mood" hidden></section>
+  <section id="p-library" hidden></section>
+  <section id="p-money" hidden></section>
+  <section id="p-cycle" hidden></section>
+  <section id="p-health" hidden></section>
+  <section id="p-fitness" hidden></section>
+  <section id="p-meals" hidden></section>
+  <section id="p-gratitude" hidden></section>
+  <section id="p-challenges" hidden></section>
+  <section id="p-analytics" hidden></section>
+  <section id="p-astrology" hidden></section>
+  <section id="p-setup" hidden></section>
+  <section id="p-soon" hidden></section>
+  <p id="status" role="status">Opening your planner</p>
+</main>
+
+<nav id="bar" aria-label="Main pages"></nav>
+<dialog id="dlg"></dialog>
+<div id="toasts" role="status"></div>
+<div id="crt" aria-hidden="true"></div>
+<script src="art.js"></script>
+<script src="lang.js"></script>
+<script src="lang-th.js"></script>
+<script src="store.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
