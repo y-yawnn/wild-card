@@ -32,7 +32,7 @@ if cloud:
 j=(R/'app.js').read_text();assert '"/_blob/' in j;j=j.replace('"/_blob/','"_blob/');assert '/_blob/' not in j.replace('"_blob/','')
 (O/'app.js').write_text(j)
 (O/'style.css').write_text((R/'style.css').read_text()+(S/'extra.css').read_text())
-for f in('art.js','sky.js','lang.js','lang-th.js','store.js','thai-font.css','thai-font-licence.txt'):shutil.copy(R/f,O/f)
+for f in('art.js','sky.js','lang.js','lang-th.js','store.js','thai-font.css','thai-font-licence.txt','katex.js','katex-licence.txt'):shutil.copy(R/f,O/f)
 for f in('local.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','tmdb.svg'):shutil.copy(S/f,O/f)
 for f in(S/'fonts').iterdir():shutil.copy(f,O/f.name)
 EXT='U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+218-21B'
