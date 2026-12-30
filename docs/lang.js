@@ -20,7 +20,7 @@ function tx(s){s=String(s??'');if(LANG==='en'||!/[A-Za-z]/.test(s))return unmark
   const v=[],k=s.replace(/\uE000([^\uE001]*)\uE001|\d[\d.,:]*\d|\d/g,(m,u)=>{v.push(u===undefined?m:u);return '{}'}),a=k.match(/^\s*/)[0],z=k.match(/\s*$/)[0],c=k.trim().replace(/\s+/g,' ');
   return c?a+pattern(c,0).replace(/\{(\d+)\}/g,(_,i)=>v[i]??'')+z:unmark(s)}
 /* translate the words in a piece of HTML and leave its tags alone */
-const tr=h=>h.replace(/<[^>]*>|[^<]+/g,p=>p[0]!=='<'?tx(p):unmark(/ (aria-label|placeholder|alt)="/.test(p)?p.replace(/( (?:aria-label|placeholder|alt)=")([^"]*)"/g,(_,a,t)=>a+tx(t)+'"'):p));
+const tr=h=>h.replace(/<[^>]*>|[^<]+/g,p=>p[0]!=='<'?tx(p):unmark(/ (aria-label|placeholder|title|alt)="/.test(p)?p.replace(/( (?:aria-label|placeholder|title|alt)=")([^"]*)"/g,(_,a,t)=>a+tx(t)+'"'):p));
 /* the words already in the page when it loads */
 const STILL=[];
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(/[A-Za-z]/.test(n.data)&&!/SCRIPT|STYLE/.test(n.parentNode.tagName)&&!n.parentNode.closest('.logo,#status'))STILL.push([n,n.data])}
