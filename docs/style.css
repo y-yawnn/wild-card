@@ -376,6 +376,8 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 .classrow{display:flex;align-items:center;gap:8px;border-top:2px solid #ffffff1f}.classrow .line{border:0;flex:1;min-width:0}.classrow .btn{flex:none}.line small.gold{color:var(--gold)}.line small.over{color:#ff9d95}
 /* a shorter start on phones */
 @media(max-width:639px){.athome .pinned{width:84px;padding:5px 5px 13px}.athome .pinned span{font-size:18px}#homestart:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding-block:10px}#homestart p{display:none}}
+.grid:has(>[hidden]){grid-template-columns:minmax(0,1fr)}#home-set{display:block;margin:0 auto 14px;color:var(--mute)}#set-home{scroll-margin-top:12px}
+@media(min-width:1500px){#p-home>#home-set{flex:0 0 100%}}
 
 /* the version without Claude */
 #chatbtn,#chat{display:none!important}

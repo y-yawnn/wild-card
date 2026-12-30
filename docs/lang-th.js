@@ -1841,4 +1841,8 @@ WORDS.th={
 "Write down what you read here. To keep a title for later, use “Add a book”.":"ตรงนี้ไว้จดที่อ่านไปแล้ว ถ้าแค่อยากอ่านทีหลัง ให้กด “เพิ่มหนังสือ”",
 "Write down what you played here. To keep a title for later, use “Add a game”.":"ตรงนี้ไว้จดที่เล่นไปแล้ว ถ้าแค่อยากเล่นทีหลัง ให้กด “เพิ่มเกม”",
 "{} date not in your calendar yet":"ยังไม่ได้ส่งเข้าปฏิทิน {} รายการ",
-"{} dates not in your calendar yet":"ยังไม่ได้ส่งเข้าปฏิทิน {} รายการ"};
+"{} dates not in your calendar yet":"ยังไม่ได้ส่งเข้าปฏิทิน {} รายการ",
+"Today’s points":"แต้มวันนี้",
+"Quick buttons":"ปุ่มจดเร็ว",
+"Tap what you want to see. What you hide is kept, and you can bring it back any time.":"แตะเลือกสิ่งที่อยากให้อยู่หน้าแรก อันที่ซ่อนข้อมูลยังอยู่ครบ เปิดกลับมาได้ตลอด",
+"Choose what’s on Home":"เลือกสิ่งที่อยู่ในหน้าแรก"};
