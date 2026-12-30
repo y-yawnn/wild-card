@@ -140,8 +140,8 @@ main{padding:16px 14px 150px;max-width:1240px;margin:auto}
 .dots{display:flex;gap:2px}.dots button{width:36px;height:44px;border:0;background:none;padding:6px 4px}.dots i{display:block;width:28px;height:28px;border-radius:7px;background:var(--n);border:3px solid #0000}.dots [aria-pressed=true] i{border-color:#fff}
 .filters{margin-bottom:12px;justify-content:space-between}.filters>div{flex:1 1 300px}#n-search{flex:1 1 180px;max-width:300px;background:var(--felt)}
 #notefilter button{min-height:42px;border:0;border-radius:9px;background:var(--felt);padding:0 13px;margin:0 6px 6px 0;box-shadow:0 3px 0 #0006}#notefilter [aria-pressed=true]{background:var(--red)}
-.notes{columns:260px;column-gap:16px;margin:8px 0 16px}
-.note{break-inside:avoid;margin-bottom:16px;background:var(--n);color:var(--cardink);border-radius:12px;box-shadow:0 5px 0 #0007;padding:10px 12px;position:relative}
+.notes{margin:8px 0 16px}
+.note{margin-bottom:16px;background:var(--n);color:var(--cardink);border-radius:12px;box-shadow:0 5px 0 #0007;padding:10px 12px;position:relative}
 .note header{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}.note h3{border:0;background:none;padding:8px 0 4px;text-align:left;flex:1;overflow-wrap:anywhere}
 .note h3 button,.note p button{border:0;background:none;padding:0;text-align:left;width:100%;min-height:32px}
 .note .pin{width:44px;height:44px;border:0;background:none;padding:11px;margin:-4px -8px 0 0;opacity:.45}.note .pin[aria-pressed=true]{opacity:1;color:#b3261e}
@@ -208,7 +208,7 @@ dialog .item{display:flex;gap:4px;align-items:center}dialog .item .tick{width:44
 .show .meter{width:100%;margin:2px 0;height:12px;background:#0002}.show .meter i{background:#23906a}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}#quick p{margin-bottom:10px}.quick .btn{padding:2px 6px;white-space:normal}
 @media(min-width:640px){.quick{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
-.set{display:grid;gap:12px}@media(min-width:1000px){#p-setup{columns:2;column-gap:18px}#p-setup>*{break-inside:avoid}}.set label.f{display:grid;gap:4px}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px}.three select{padding:6px 4px}
+.set{display:grid;gap:12px}@media(min-width:1000px){#p-setup:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}}.set label.f{display:grid;gap:4px}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px}.three select{padding:6px 4px}
 .sw{justify-content:space-between;align-items:center}.sw i{flex:none;width:58px;height:32px;border-radius:9px;background:var(--deep);border:2px solid var(--edge);position:relative}.sw i::after{content:"";position:absolute;inset:3px auto 3px 3px;width:24px;border-radius:5px;background:#8b9a9d;transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--green)}.sw[aria-checked=true] i::after{transform:translateX(24px);background:#fff}
 .plain #crt{display:none}
@@ -281,7 +281,7 @@ html[lang=th] .joker.won::after{content:"เสร็จ!"}
 .dayrow{align-items:flex-start}.dayrow>svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--gold)}.dayrow>span{flex:1;min-width:0}.dayrow .znote{color:inherit;opacity:.85}
 #dv-mood{margin-top:12px}.dayfeel{align-items:center;margin-top:10px}.dayfeel .face{flex:none}.mid{text-align:center}
 .days7 button{border:0;border-radius:9px;background:none;color:inherit;padding:5px 0;min-height:44px;display:grid;justify-items:center;gap:4px}.days7 [aria-pressed=true]{background:var(--deep);box-shadow:inset 0 0 0 3px var(--gold)}.days7 b{font:400 20px/1 var(--px);color:#fff}.days7 b.gold{color:var(--gold)}.weekdots.days7 i.face{display:grid;width:min(34px,100%);height:34px;margin:0;background:var(--c);color:var(--k)}.weekdots.days7 i.none{width:min(34px,100%);height:34px;margin:0}
-.pickday{flex:0 1 200px}.dayg{columns:2;column-gap:18px}.dayg .panel{break-inside:avoid}@media(max-width:1000px){.dayg{columns:1}}
+.pickday{flex:0 1 200px}.cols{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:0 18px;align-items:start}.notes.cols{gap:0 16px}
 @media(max-width:480px){.scorerow{gap:7px}.scorerow .score small{display:none}.scorerow .find{min-width:46px;padding:0 10px}}
 
 /* focus, big days, wishlist, cards, year setup */
@@ -323,3 +323,4 @@ html[lang=th] .joker.won::after{content:"เสร็จ!"}
 select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h4v2h2v2h2V2h2V0h4v2h-2v2h-2v2H8v2H6V6H4V4H2V2H0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px 8px;background-position:right 16px center;padding-right:38px}
 .three select,.cslot select,.cslot .combo select,.exam .combo select{background-position:right 8px center;padding-right:28px}.combo.free select{background-position:center;padding:0}
 @media(max-width:480px){.two select,#addtask select{background-position:right 8px center;padding-right:28px}}@media(forced-colors:active){select{-webkit-appearance:auto;appearance:auto;background-image:none}}
+.sortby{width:auto;max-width:100%;flex:0 1 auto}.sorts{justify-content:flex-end;margin:0 0 14px}#taskhead .sorts{margin:10px 0 0}#notesort:empty{display:none}
