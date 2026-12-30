@@ -1819,4 +1819,5 @@ WORDS.th={
 "Highest amount first":"จำนวนมากก่อน",
 "Lowest amount first":"จำนวนน้อยก่อน",
 "Usual order":"ลำดับปกติ",
-"By priority":"ตามความสำคัญ"};
+"By priority":"ตามความสำคัญ",
+"Put it back":"เก็บเข้าชั้น"};
