@@ -27,6 +27,8 @@ window.claude={use:async n=>n==='user'?{id:async()=>'me'}:!await works?null:n===
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 window.localApp={needsInstall:ios&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches,cloud:null,
   db:{tx,pairs,works,changed,getPic,ID,STORES,onwrite:f=>{wrote=f}},
+  /* how many pictures there are and their size, as they are in the cloud (cloud.js sends none above 900 KB) */
+  picUse:()=>tx(['pics'],'readonly',(s,give)=>{const g=s('pics').getAll();g.onsuccess=()=>give({n:g.result.length,bytes:g.result.reduce((a,b)=>a+Math.min(9e5,b?.size||0),0)})}),
   pic:async id=>{const b=await getPic(id);return b?url(b):null},
   /* copies of TMDB posters that nothing uses any more go away, here and (through outpics) in the cloud */
   tidyPics:()=>tx(['docs','pics','outpics','meta'],'readwrite',s=>{const K=s('pics').getAllKeys(),m=s('meta').get('link');pairs(s('docs'),A=>{const used=new Set(A.filter(([,v])=>!v.gone).map(([,v])=>v.asset));for(const k of K.result)if(String(k).startsWith('tmdb-')&&!used.has(k)){s('pics').delete(k);if(m.result)s('outpics').put(0,k)}})}).then(()=>wrote()).catch(()=>{}),
