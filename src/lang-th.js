@@ -1963,4 +1963,5 @@ WORDS.th={
 "Pictures aren’t counted here":"ไม่นับรูป",
 "Your free space is full. New things stay on this device only":"พื้นที่ฟรีเต็มแล้ว ของใหม่จะอยู่แค่ในเครื่องนี้",
 "{}% of your free space is used":"ใช้พื้นที่ฟรีไปแล้ว {}%",
-"See space used":"ดูพื้นที่"};
+"See space used":"ดูพื้นที่",
+"Weeks start on":"วันแรกของสัปดาห์"};
